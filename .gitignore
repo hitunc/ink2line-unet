@@ -1,0 +1,22 @@
+__pycache__/
+.DS_Store
+
+# Local files (keep subdirectories)
+local/*
+!local/*/
+
+# History files (keep subdirectories)
+hist/*
+!hist/*/
+
+# Dataset files
+datasets/
+
+# Raw data files
+data/
+
+# Model weights
+checkpoints/*
+
+# Training result images
+results/*
