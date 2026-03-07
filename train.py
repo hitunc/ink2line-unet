@@ -1,7 +1,7 @@
 """
 U-Net Training Script
 Training model for ink photo to clean line drawing conversion.
-Without GAN, only U-Net + L1 Loss.
+Without GAN, only U-Net + Combined Loss (BCE + Dice + clDice).
 
 Usage:
     python train.py --epochs 200 --batch_size 4 --lr 0.0002
@@ -14,12 +14,12 @@ import shutil
 from pathlib import Path
 
 import torch
-import torch.nn as nn
 from torch.utils.data import DataLoader
 from torchvision.utils import save_image
 from tqdm import tqdm
 
 from models import build_unet
+from models.losses import CombinedLoss
 from dataset import InkDataset
 
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
@@ -118,8 +118,8 @@ def train(args):
     # Model (U-Net only, no Discriminator)
     model = build_unet().to(device)
 
-    # Loss function (BCE Loss - for binary black/white output)
-    criterion = nn.BCELoss()
+    # Loss function (BCE + Dice + clDice)
+    criterion = CombinedLoss(w_bce=1.0, w_dice=1.0, w_cldice=0.5)
 
     # Optimizer
     optimizer = torch.optim.Adam(

@@ -12,7 +12,8 @@ class UNetDown(nn.Module):
 
     def __init__(self, in_channels, out_channels, normalize=True):
         super().__init__()
-        layers = [nn.Conv2d(in_channels, out_channels, 4, stride=2, padding=1, bias=False)]
+        layers = [nn.Conv2d(in_channels, out_channels, 4,
+                            stride=2, padding=1, bias=False)]
         if normalize:
             layers.append(nn.BatchNorm2d(out_channels))
         layers.append(nn.LeakyReLU(0.2, inplace=True))
@@ -28,7 +29,8 @@ class UNetUp(nn.Module):
     def __init__(self, in_channels, out_channels, dropout=False):
         super().__init__()
         layers = [
-            nn.ConvTranspose2d(in_channels, out_channels, 4, stride=2, padding=1, bias=False),
+            nn.ConvTranspose2d(in_channels, out_channels, 4,
+                               stride=2, padding=1, bias=False),
             nn.BatchNorm2d(out_channels),
             nn.ReLU(inplace=True),
         ]
@@ -48,7 +50,7 @@ class UNet(nn.Module):
     Output: 1-channel grayscale mask (256x256)
     """
 
-    def __init__(self, in_channels=3, out_channels=3):
+    def __init__(self, in_channels=3, out_channels=1):
         super().__init__()
 
         # Encoder (downsampling)

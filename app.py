@@ -4,7 +4,7 @@ U-Net - Ink Photo to Clean Line Drawing
 
 This project is a U-Net model that automatically draws
 clean lines on ink photos.
-(Without GAN, only U-Net + L1 Loss)
+(Without GAN, only U-Net + Combined Loss: BCE + Dice + clDice)
 
 Project Structure:
     analysis-8/
@@ -52,7 +52,7 @@ import subprocess
 def main():
     print("=" * 60)
     print("  U-Net - Ink -> Clean Line Conversion")
-    print("  (Without GAN, only U-Net + L1 Loss)")
+    print("  (Without GAN, only U-Net + Combined Loss: BCE + Dice + clDice)")
     print("=" * 60)
 
     if len(sys.argv) < 2:
